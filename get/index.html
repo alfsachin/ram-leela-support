@@ -15,7 +15,10 @@
   h1 { margin: 12px 0 4px; font: 700 34px/1.1 Georgia, serif; }
   p { color: var(--muted); margin: 0 0 22px; }
   .store { display: block; margin: 12px auto; width: fit-content; }
-  .store img { display: block; height: 54px; width: auto; }
+  .store img { display: block; height: 64px; width: auto; }
+  .pitch { color: var(--ink); font-size: 19px; margin: 0 0 16px; }
+  .free { color: var(--ink); font-weight: 700; margin: 0 0 4px; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin: 0 0 14px; }
   a { color: #67295b; }
 </style>
 </head>
@@ -23,7 +26,10 @@
 <main>
   <img class="icon" src="../icon.png" alt="">
   <h1>Ram Leela</h1>
+  <p class="pitch">The Ramayana as a game for the whole family. Grow up with young Ram, leap across the sea as Hanuman, and choose how the story goes.</p>
+  <img class="shot" src="shot.jpg" alt="Sita receives Ram's ring from Hanuman in the garden of Lanka" width="860" height="396">
   <p id="msg"></p>
+  <p class="free">Free download for iPhone and iPad</p>
   <a class="store" id="ios" href="https://apps.apple.com/app/id6837727833"><img src="../app-store.svg" alt="Download on the App Store" width="162" height="54"></a>
   <p id="tip" hidden>Tap the button above. If nothing happens, tap <b>&middot;&middot;&middot;</b> at the top right and choose <b>Open in external browser</b>.</p>
   <p style="margin-top:22px"><a href="../">Help and support</a></p>
@@ -43,7 +49,7 @@
     if (inApp) setTimeout(function () {
       if (document.visibilityState !== 'visible') return;
       document.getElementById('tip').hidden = false;
-      document.querySelector('.store img').style.height = '72px';
+      document.querySelector('.store img').style.height = '76px';
     }, 1500);
   } else if (/Android/i.test(ua)) {
     document.getElementById('msg').textContent = 'Ram Leela is on iPhone and iPad for now.';
