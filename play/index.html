@@ -23,30 +23,30 @@
   body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--page); color: var(--ink); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   p { margin: 0; }
   .stage { background: url("../toran.svg") repeat-x top left / 48px 33px, radial-gradient(120% 120% at 50% 0%, var(--night-2), var(--night) 70%);
-           color: #fff; padding: 44px 16px 20px; text-align: center; }
+           color: #fff; padding: 40px 16px 16px; text-align: center; }
   .in { max-width: 420px; margin: 0 auto; }
   .top { display: flex; align-items: center; justify-content: center; gap: 12px; }
-  .icon { width: 52px; height: 52px; border-radius: 12px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--marigold); }
-  h1 { margin: 0; font: 700 34px/1.05 var(--serif); letter-spacing: -.01em; }
-  .lead { margin: 10px 0 16px; color: #f7e2b0; font: 19px/1.3 var(--serif); text-wrap: balance; }
+  .icon { width: 42px; height: 42px; border-radius: 10px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--marigold); }
+  h1 { margin: 0; font: 700 31px/1.05 var(--serif); letter-spacing: -.01em; }
+  .lead { margin: 6px 0 12px; color: #f7e2b0; font: min(18px, 4.1vw)/1.3 var(--serif); white-space: nowrap; }
   a.go { display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .media { border-radius: 10px; overflow: hidden; aspect-ratio: 860 / 396; background: #121838;
            box-shadow: 0 0 0 3px var(--marigold), 0 10px 30px rgba(8, 10, 40, .55); }
   .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  main { max-width: 420px; margin: 0 auto; padding: 20px 16px 26px; text-align: center; }
-  .cta { padding: 16px 18px; border-radius: 14px; background: var(--marigold); color: var(--night); font-weight: 800; font-size: 19px;
-         text-decoration: none; box-shadow: 0 4px 0 var(--marigold-deep); margin: 0 0 14px; }
+  main { max-width: 420px; margin: 0 auto; padding: 16px 16px 18px; text-align: center; }
+  .cta { padding: 15px 18px; border-radius: 14px; background: var(--marigold); color: var(--night); font-weight: 800; font-size: 19px;
+         text-decoration: none; box-shadow: 0 4px 0 var(--marigold-deep); margin: 0 0 12px; }
   .cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--marigold-deep); }
-  .badge { width: fit-content; margin: 0 auto 6px; }
-  .badge img { display: block; height: 44px; width: auto; }
-  .free { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .badge img { display: block; height: 40px; width: auto; }
+  .free { color: var(--muted); font-size: 14px; line-height: 1.3; text-align: left; }
   #msg { color: var(--muted); margin: 0 0 14px; }
   #help { color: var(--muted); font-size: 15px; margin: 0 0 16px; text-wrap: balance; }
   .safari { display: inline-block; margin-top: 8px; color: var(--night-2); font-weight: 700; }
-  ul.why { list-style: none; padding: 0; margin: 0 0 22px; text-align: left; }
-  ul.why li { padding: 11px 0 11px 30px; border-top: 2px dotted var(--rule); position: relative; }
+  ul.why { list-style: none; padding: 0; margin: 0 0 14px; text-align: left; }
+  ul.why li { font-size: 16px; padding: 6px 0 6px 28px; border-top: 2px dotted var(--rule); position: relative; }
   ul.why li:last-child { border-bottom: 2px dotted var(--rule); }
-  ul.why li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 12px; height: 12px; background: var(--marigold);
+  ul.why li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 11px; height: 11px; background: var(--marigold);
                       box-shadow: 0 0 0 2px var(--marigold-deep); border-radius: 2px; transform: rotate(45deg); }
   footer { font-size: 15px; display: flex; justify-content: center; gap: 18px; }
   a { color: var(--night-2); text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: .2em; }
@@ -61,8 +61,8 @@
   </div>
   <p class="lead">The Ramayana as a game for the whole family.</p>
 
-  <!-- TODO(owner): put a 6-10 s gameplay clip at play/assets/gameplay.mp4 (H.264, under 1.5 MB, no sound
-       needed: it plays muted). Until then, or if it fails to load, the screenshot shows instead. -->
+  <!-- assets/gameplay.mp4: the 1.3 App Store preview's ten gameplay shots (24 s, no title
+       card), 720x332, silent, ~1.2 MB. If it fails to load, the screenshot shows instead. -->
   <a class="go media" href="https://apps.apple.com/app/id6837727833" aria-label="Ram Leela on the App Store">
     <video id="vid" autoplay muted loop playsinline preload="metadata" poster="../get/shot.jpg" width="860" height="396">
       <source src="assets/gameplay.mp4" type="video/mp4">
@@ -73,14 +73,16 @@
 <main>
   <p id="msg" hidden></p>
   <a class="go cta" id="cta" href="https://apps.apple.com/app/id6837727833">Get it free on the App Store</a>
-  <a class="go badge" href="https://apps.apple.com/app/id6837727833"><img src="../app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-  <p class="free" id="free">Free download for iPhone and iPad</p>
+  <div class="row">
+    <a class="go badge" href="https://apps.apple.com/app/id6837727833"><img src="../app-store.svg" alt="Download on the App Store" width="120" height="40"></a>
+    <p class="free" id="free">Free download for<br>iPhone and iPad</p>
+  </div>
   <p id="help" hidden>If the App Store didn't open, tap <b>&middot;&middot;&middot;</b> at the top right and choose <b>Open in external browser</b>.<br><a class="safari" id="safari" hidden href="#">Open in Safari</a></p>
 
   <ul class="why">
-    <li>Six chapters of the Ramayana to play through</li>
-    <li>Grow up as young Ram, leap across the sea as Hanuman</li>
-    <li>Made for families: play together, choose how the story goes</li>
+    <li>Six chapters of the Ramayana to play</li>
+    <li>Grow up with Ram, leap the sea as Hanuman</li>
+    <li>Made for families: you choose how it goes</li>
   </ul>
 
   <footer><a href="../">Help and support</a><a href="../privacy.html">Privacy</a></footer>
