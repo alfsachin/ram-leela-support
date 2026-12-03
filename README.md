@@ -18,3 +18,6 @@ Without it `/play/` uses `fb-play`. Compare in App Store Connect: Analytics → 
 **Testing:** in Events Manager → the Pixel → Test events, open the `/play/` address shown there (or with the
 test code), tap the App Store button, and check `PageView`, `AppStoreClick` and `Lead` arrive. Then open the
 page from a real Instagram ad or post on an iPhone, tap the button, and check the App Store opens.
+
+**Countries:** leave the UK out of any campaign pointed at `/play/` (owner, 2026-12-02): the page sets Meta's
+ad cookies without asking, which UK law expects to be asked first. `/get/` has no Pixel, so UK ads can keep using it.
