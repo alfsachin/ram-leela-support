@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Leela: The Ramayana Game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta property="og:title" content="Ram Leela: The Ramayana Game">
+<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta property="og:image" content="https://alfsachin.github.io/ram-leela-support/get/shot.jpg">
+<meta property="og:url" content="https://alfsachin.github.io/ram-leela-support/play/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icon.png">
+<style>
+  :root { color-scheme: light; --bg: #fffaf1; --ink: #3a273a; --muted: #55495b; --line: #d2c6ac; --plum: #67295b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; justify-items: center; align-items: start; background: var(--bg); color: var(--ink); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; padding: 14px 16px 24px; text-align: center; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .icon { width: 56px; height: 56px; border-radius: 13px; image-rendering: pixelated; box-shadow: 0 2px 0 var(--line); }
+  h1 { margin: 0; font: 700 30px/1.1 Georgia, serif; }
+  p { margin: 0; }
+  .lead { margin: 8px 0 12px; text-wrap: balance; }
+  a.go { display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .media { margin: 0 0 14px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 860 / 396; background: #e9dfc9; }
+  .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .cta { margin: 0 auto 8px; padding: 15px 18px; border-radius: 14px; background: var(--plum); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; box-shadow: 0 3px 0 #3f1838; }
+  .badge { width: fit-content; margin: 0 auto 6px; }
+  .badge img { display: block; height: 48px; width: auto; }
+  .free { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  #msg { color: var(--muted); margin: 0 0 14px; }
+  #help { color: var(--muted); font-size: 15px; margin: 0 0 14px; text-wrap: balance; }
+  .safari { display: inline-block; margin: 0 0 10px; color: var(--plum); font-weight: 700; }
+  ul.why { list-style: none; padding: 0; margin: 0 0 18px; text-align: left; display: grid; gap: 8px; }
+  ul.why li { padding: 8px 12px; border-radius: 10px; background: #f4ead6; }
+  footer { font-size: 15px; display: flex; justify-content: center; gap: 18px; }
+  a { color: var(--plum); }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <img class="icon" src="../icon.png" alt="" width="56" height="56">
+    <h1>Ram Leela</h1>
+  </div>
+  <p class="lead">The Ramayana as a game for the whole family.</p>
+
+  <!-- TODO(owner): put a 6-10 s gameplay clip at play/assets/gameplay.mp4 (H.264, under 1.5 MB, no sound
+       needed: it plays muted). Until then, or if it fails to load, the screenshot shows instead. -->
+  <a class="go media" href="https://apps.apple.com/app/id6837727833" aria-label="Ram Leela on the App Store">
+    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="../get/shot.jpg" width="860" height="396">
+      <source src="assets/gameplay.mp4" type="video/mp4">
+    </video>
+    <img id="still" src="../get/shot.jpg" alt="Sita receives Ram's ring from Hanuman in the garden of Lanka" width="860" height="396" hidden>
+  </a>
+
+  <p id="msg" hidden></p>
+  <a class="go cta" id="cta" href="https://apps.apple.com/app/id6837727833">Get it free on the App Store</a>
+  <a class="go badge" href="https://apps.apple.com/app/id6837727833"><img src="../app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+  <p class="free" id="free">Free download for iPhone and iPad</p>
+  <p id="help" hidden>If the App Store didn't open, tap <b>&middot;&middot;&middot;</b> at the top right and choose <b>Open in external browser</b>.<br><a class="safari" id="safari" hidden href="#">Open in Safari</a></p>
+
+  <ul class="why">
+    <li>Six chapters of the Ramayana to play through</li>
+    <li>Grow up as young Ram, leap across the sea as Hanuman</li>
+    <li>Made for families: play together, choose how the story goes</li>
+  </ul>
+
+  <footer><a href="../">Help and support</a><a href="../privacy.html">Privacy</a></footer>
+</main>
+<script>
+  // ---- Meta Pixel ID: put the number from Events Manager here. While it is the placeholder, no Pixel loads. ----
+  var PIXEL_ID = 'PIXEL_ID';
+
+  // Every App Store link: Apple's campaign link (as /get/ builds it), ct from ?ct= in this page's address
+  // (so each ad can pass its own), else fb-play, to compare this page with /get/ in App Store Connect.
+  var ct = (new URLSearchParams(location.search).get('ct') || '').replace(/[^\w-]/g, '').slice(0, 40) || 'fb-play';
+  var STORE = 'https://apps.apple.com/app/apple-store/id6837727833?pt=431076&ct=' + ct + '&mt=8';
+  var links = document.querySelectorAll('a.go');
+  for (var i = 0; i < links.length; i++) links[i].href = STORE;
+
+  // The clip failed (or isn't there yet): show the screenshot.
+  var vid = document.getElementById('vid');
+  function still() { vid.hidden = true; document.getElementById('still').hidden = false; }
+  vid.addEventListener('error', still);
+  vid.querySelector('source').addEventListener('error', still);
+
+  // Meta's standard base code (developers.facebook.com/docs/meta-pixel/get-started), loaded only with a real ID.
+  var pixel = /^\d+$/.test(PIXEL_ID);  // false: no ID yet, or Meta's script was blocked (then taps go at once)
+  if (pixel) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    document.querySelector('script[src*="fbevents.js"]').onerror = function () { pixel = false; };
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  var ua = navigator.userAgent;
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/.test(ua);
+  var sent = false;  // one AppStoreClick/Lead per page view, however many taps
+
+  function go(e) {
+    e.preventDefault();
+    var wait = 0;
+    if (!sent && pixel && typeof window.fbq === 'function') {
+      sent = true;
+      try { fbq('trackCustom', 'AppStoreClick', { ct: ct }); fbq('track', 'Lead'); wait = 300; } catch (err) {}
+    }
+    // The Pixel gives no "sent" callback: give it ~300 ms, or go at once with no Pixel or on a repeat tap.
+    setTimeout(function () { location.href = STORE; }, wait);
+    // Instagram's and Facebook's own browsers sometimes don't open the App Store (see /get/): if this page is
+    // still showing a moment later, say how to get out, and in Instagram offer "Open in Safari".
+    if (inApp) setTimeout(function () {
+      if (document.visibilityState !== 'visible') return;
+      if (/Instagram/.test(ua)) {
+        var safari = document.getElementById('safari');
+        safari.href = 'instagram://extbrowser/?url=' + encodeURIComponent(location.href);
+        safari.hidden = false;
+      }
+      document.getElementById('help').hidden = false;
+    }, 1800);
+  }
+  for (var j = 0; j < links.length; j++) links[j].addEventListener('click', go);
+
+  if (/Android/i.test(ua)) {
+    var msg = document.getElementById('msg');
+    msg.textContent = 'Ram Leela is on iPhone and iPad for now.';
+    msg.hidden = false;
+    document.getElementById('free').hidden = true;
+  }
+</script>
+</body>
+</html>

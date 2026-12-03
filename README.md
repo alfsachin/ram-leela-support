@@ -1,2 +1,20 @@
 # ram-leela-support
 Public support and privacy information for Ram Leela on iPhone and iPad.
+
+## Ad landing pages
+- `get/`: the original page (sends iPhones straight to the App Store). Kept as the control for the A/B test.
+- `play/`: the persuading page (no automatic jump). Taps on the video, picture, button or badge send a Meta
+  Pixel `AppStoreClick` and a `Lead` event, then open the App Store.
+
+**Pixel ID:** in `play/index.html`, set `var PIXEL_ID = '...'` to the number from Meta Events Manager. While it
+says `PIXEL_ID`, no Pixel loads and taps go straight to the store.
+
+**Video:** put a 6-10 s gameplay clip (H.264 MP4, under 1.5 MB, silent) at `play/assets/gameplay.mp4`. Until
+then the screenshot shows.
+
+**Campaign token:** each ad can add `?ct=<name>` to the page address; it is passed to Apple's campaign link.
+Without it `/play/` uses `fb-play`. Compare in App Store Connect: Analytics → Acquisition → Campaigns.
+
+**Testing:** in Events Manager → the Pixel → Test events, open the `/play/` address shown there (or with the
+test code), tap the App Store button, and check `PageView`, `AppStoreClick` and `Lead` arrive. Then open the
+page from a real Instagram ad or post on an iPhone, tap the button, and check the App Store opens.
