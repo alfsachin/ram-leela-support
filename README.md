@@ -6,7 +6,7 @@ Public support and privacy information for Ram Leela on iPhone and iPad.
 - `play/`: the persuading page (no automatic jump). Taps on the video, picture, button or badge send a Meta
   Pixel `AppStoreClick` and a `Lead` event, then open the App Store.
 
-**Pixel ID:** in `play/index.html`, set `var PIXEL_ID = '...'` to the number from Meta Events Manager. While it
+**Pixel ID:** `var PIXEL_ID` in `play/index.html`: 1083912041406553 (Events Manager dataset "Ram Leela website"). If it ever
 says `PIXEL_ID`, no Pixel loads and taps go straight to the store.
 
 **Video:** `play/assets/gameplay.mp4`, 12 s from the App Store preview (Hanuman first, Ravan last), poster.jpg its first frame (H.264, silent, under 1.5 MB).
