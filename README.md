@@ -9,7 +9,7 @@ Public support and privacy information for Ram Leela on iPhone and iPad.
 **Pixel ID:** in `play/index.html`, set `var PIXEL_ID = '...'` to the number from Meta Events Manager. While it
 says `PIXEL_ID`, no Pixel loads and taps go straight to the store.
 
-**Video:** `play/assets/gameplay.mp4`, the App Store preview's 24 s of gameplay (H.264, silent, under 1.5 MB).
+**Video:** `play/assets/gameplay.mp4`, 12 s from the App Store preview (Hanuman first, Ravan last), poster.jpg its first frame (H.264, silent, under 1.5 MB).
 If it fails to load, the screenshot shows.
 
 **Campaign token:** each ad can add `?ct=<name>` to the page address; it is passed to Apple's campaign link.
