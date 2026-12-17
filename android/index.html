@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Leela: The Ramayana Game</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="The Ramayana as a game for the whole family. Free download for Android.">
+<meta property="og:title" content="Ram Leela: The Ramayana Game">
+<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for Android.">
+<meta property="og:image" content="https://alfsachin.github.io/ram-leela-support/get/shot.jpg">
+<meta property="og:url" content="https://alfsachin.github.io/ram-leela-support/android/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icon.png">
+<style>
+  /* Same look as the support site (../site.css): a night Ram Leela stage under a pixel marigold toran. */
+  :root { color-scheme: light; --night: #1d2557; --night-2: #2a3577; --marigold: #f4a51c; --marigold-deep: #b86a06;
+          --page: #fdf6e3; --ink: #22213a; --muted: #57536c; --rule: #ead9b0;
+          --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--page); color: var(--ink); font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  p { margin: 0; }
+  .stage { background: url("../toran.svg") repeat-x top left / 48px 33px, radial-gradient(120% 120% at 50% 0%, var(--night-2), var(--night) 70%);
+           color: #fff; padding: 40px 16px 16px; text-align: center; }
+  .in { max-width: 420px; margin: 0 auto; }
+  .top { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .icon { width: 42px; height: 42px; border-radius: 10px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--marigold); }
+  h1 { margin: 0; font: 700 31px/1.05 var(--serif); letter-spacing: -.01em; }
+  .lead { margin: 6px 0 12px; color: #f7e2b0; font: min(18px, 4.1vw)/1.3 var(--serif); white-space: nowrap; }
+  a.go { display: block; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .media { border-radius: 10px; overflow: hidden; aspect-ratio: 860 / 396; background: #121838;
+           box-shadow: 0 0 0 3px var(--marigold), 0 10px 30px rgba(8, 10, 40, .55); }
+  .media video, .media img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  main { max-width: 420px; margin: 0 auto; padding: 16px 16px 18px; text-align: center; }
+  .cta { padding: 15px 18px; border-radius: 14px; background: var(--marigold); color: var(--night); font-weight: 800; font-size: 19px;
+         text-decoration: none; box-shadow: 0 4px 0 var(--marigold-deep); margin: 0 0 12px; }
+  .cta:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--marigold-deep); }
+  .row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 14px; }
+  .badge img { display: block; height: 54px; width: auto; margin: -7px; }
+  .free { color: var(--muted); font-size: 14px; line-height: 1.3; text-align: left; }
+  #msg { color: var(--muted); margin: 0 0 14px; }
+  #help { color: var(--muted); font-size: 15px; margin: 0 0 16px; text-wrap: balance; }
+  ul.why { list-style: none; padding: 0; margin: 0 0 14px; text-align: left; }
+  ul.why li { font-size: 16px; padding: 6px 0 6px 28px; border-top: 2px dotted var(--rule); position: relative; }
+  ul.why li:last-child { border-bottom: 2px dotted var(--rule); }
+  ul.why li::before { content: ""; position: absolute; left: 4px; top: 12px; width: 11px; height: 11px; background: var(--marigold);
+                      box-shadow: 0 0 0 2px var(--marigold-deep); border-radius: 2px; transform: rotate(45deg); }
+  footer { font-size: 15px; display: flex; justify-content: center; gap: 18px; }
+  a { color: var(--night-2); text-decoration-color: var(--marigold); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<header class="stage"><div class="in">
+  <div class="top">
+    <img class="icon" src="../icon.png" alt="" width="56" height="56">
+    <h1>Ram Leela</h1>
+  </div>
+  <p class="lead">The Ramayana as a game for the whole family.</p>
+
+  <!-- Reuse the gameplay clip and poster from the iOS page. -->
+  <a class="go media" href="https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila" aria-label="Ram Leela on Google Play">
+    <video id="vid" autoplay muted loop playsinline preload="metadata" poster="../play/assets/poster.jpg" width="860" height="396">
+      <source src="../play/assets/gameplay.mp4" type="video/mp4">
+    </video>
+    <img id="still" src="../play/assets/poster.jpg" alt="Hanuman faces the sea serpent Surasa" width="860" height="396" hidden>
+  </a>
+</div></header>
+<main>
+  <p id="msg" hidden></p>
+  <a class="go cta" id="cta" href="https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila">Get it free on Google Play</a>
+  <div class="row">
+    <a class="go badge" href="https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="140" height="54"></a>
+    <p class="free" id="free">Free download for<br>Android</p>
+  </div>
+  <p id="help" hidden>If Google Play didn't open, tap <b>&middot;&middot;&middot;</b> at the top right and choose <b>Open in external browser</b>.</p>
+
+  <ul class="why">
+    <li>Six chapters of the Ramayana to play</li>
+    <li>Grow up with Ram, leap the sea as Hanuman</li>
+    <li>Made for families: you choose how it goes</li>
+  </ul>
+
+  <footer><a href="../">Help and support</a><a href="../privacy.html">Privacy</a></footer>
+</main>
+<script>
+  // ---- Meta Pixel ID: put the number from Events Manager here. While it is the placeholder, no Pixel loads. ----
+  var PIXEL_ID = '1083912041406553';  // dataset "Ram Leela website", Events Manager, created 2026-12-02
+
+  // Only known campaigns can select a listing. Direct visits use the default page.
+  var campaign = new URLSearchParams(location.search).get('utm_campaign');
+  var STORE = 'https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila';
+  if (['rl_in_lpv', 'rl_in_leads', 'rl_in_installs'].includes(campaign)) {
+    STORE += '&listing=' + campaign + '&referrer=' +
+      encodeURIComponent('utm_source=meta&utm_medium=paid_social&utm_campaign=' + campaign);
+  } else {
+    campaign = 'organic';
+  }
+  var links = document.querySelectorAll('a.go');
+  for (var i = 0; i < links.length; i++) links[i].href = STORE;
+
+  // The clip failed (or isn't there yet): show the screenshot.
+  var vid = document.getElementById('vid');
+  function still() { vid.hidden = true; document.getElementById('still').hidden = false; }
+  vid.addEventListener('error', still);
+  vid.querySelector('source').addEventListener('error', still);
+
+  // Meta's standard base code (developers.facebook.com/docs/meta-pixel/get-started), loaded only with a real ID.
+  var pixel = /^\d+$/.test(PIXEL_ID);  // false: no ID yet, or Meta's script was blocked (then taps go at once)
+  if (pixel) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    document.querySelector('script[src*="fbevents.js"]').onerror = function () { pixel = false; };
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  var ua = navigator.userAgent;
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/.test(ua);
+  var sent = false;  // one GooglePlayClick/Lead per page view, however many taps
+
+  function go(e) {
+    e.preventDefault();
+    var wait = 0;
+    if (!sent && pixel && typeof window.fbq === 'function') {
+      sent = true;
+      try { fbq('trackCustom', 'GooglePlayClick', { campaign: campaign }); fbq('track', 'Lead'); wait = 300; } catch (err) {}
+    }
+    // The Pixel gives no "sent" callback: give it ~300 ms, or go at once with no Pixel or on a repeat tap.
+    setTimeout(function () { location.href = STORE; }, wait);
+    if (inApp) setTimeout(function () {
+      if (document.visibilityState !== 'visible') return;
+      document.getElementById('help').hidden = false;
+    }, 1800);
+  }
+  for (var j = 0; j < links.length; j++) links[j].addEventListener('click', go);
+
+</script>
+</body>
+</html>
