@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ram Leela: The Ramayana Game</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta name="description" content="The Ramayana as a game for the whole family. Free download for iPhone, iPad and Android.">
 <meta property="og:title" content="Ram Leela: The Ramayana Game">
-<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for iPhone, iPad and Android.">
 <meta property="og:image" content="https://alfsachin.github.io/ram-leela-support/get/shot.jpg">
 <meta property="og:url" content="https://alfsachin.github.io/ram-leela-support/play/">
 <meta property="og:type" content="website">
@@ -96,6 +96,11 @@
   // (so each ad can pass its own), else fb-play, to compare this page with /get/ in App Store Connect.
   var ct = (new URLSearchParams(location.search).get('ct') || '').replace(/[^\w-]/g, '').slice(0, 40) || 'fb-play';
   var STORE = 'https://apps.apple.com/app/apple-store/id6837727833?pt=431076&ct=' + ct + '&mt=8';
+  // Android: Google Play instead. ct goes in Play's referrer (utm_campaign), which Play Console's store listing report
+  // breaks down under "Ads and referrals", so the same ?ct= works on both stores.
+  var android = /Android/i.test(navigator.userAgent);
+  if (android) STORE = 'https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila&referrer=' +
+    encodeURIComponent('utm_source=meta&utm_medium=paid&utm_campaign=' + ct);
   var links = document.querySelectorAll('a.go');
   for (var i = 0; i < links.length; i++) links[i].href = STORE;
 
@@ -127,13 +132,13 @@
     var wait = 0;
     if (!sent && pixel && typeof window.fbq === 'function') {
       sent = true;
-      try { fbq('trackCustom', 'AppStoreClick', { ct: ct }); fbq('track', 'Lead'); wait = 300; } catch (err) {}
+      try { fbq('trackCustom', android ? 'PlayStoreClick' : 'AppStoreClick', { ct: ct }); fbq('track', 'Lead'); wait = 300; } catch (err) {}
     }
     // The Pixel gives no "sent" callback: give it ~300 ms, or go at once with no Pixel or on a repeat tap.
     setTimeout(function () { location.href = STORE; }, wait);
     // Instagram's and Facebook's own browsers sometimes don't open the App Store (see /get/): if this page is
     // still showing a moment later, say how to get out, and in Instagram offer "Open in Safari".
-    if (inApp) setTimeout(function () {
+    if (inApp && !android) setTimeout(function () {
       if (document.visibilityState !== 'visible') return;
       if (/Instagram/.test(ua)) {
         var safari = document.getElementById('safari');
@@ -145,11 +150,11 @@
   }
   for (var j = 0; j < links.length; j++) links[j].addEventListener('click', go);
 
-  if (/Android/i.test(ua)) {
-    var msg = document.getElementById('msg');
-    msg.textContent = 'Ram Leela is on iPhone and iPad for now.';
-    msg.hidden = false;
-    document.getElementById('free').hidden = true;
+  if (android) {
+    document.getElementById('cta').textContent = 'Get it free on Google Play';
+    document.querySelector('.badge').hidden = true;
+    document.querySelector('.media').setAttribute('aria-label', 'Ram Leela on Google Play');
+    document.getElementById('free').textContent = 'Free download for Android';
   }
 </script>
 </body>

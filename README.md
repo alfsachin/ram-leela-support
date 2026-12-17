@@ -1,10 +1,13 @@
 # ram-leela-support
-Public support and privacy information for Ram Leela on iPhone and iPad.
+Public support and privacy information for Ram Leela on iPhone, iPad and Android.
 
 ## Ad landing pages
 - `get/`: the original page (sends iPhones straight to the App Store). Kept as the control for the A/B test.
 - `play/`: the persuading page (no automatic jump). Taps on the video, picture, button or badge send a Meta
   Pixel `AppStoreClick` and a `Lead` event, then open the App Store.
+
+**Android:** both pages send Android phones to Google Play instead (`/play/` sends `PlayStoreClick` and `Lead`). `?ct=` becomes
+`utm_campaign` in Play's referrer: Play Console, store listing performance, filtered by Ads and referrals.
 
 **Pixel ID:** `var PIXEL_ID` in `play/index.html`: 1083912041406553 (Events Manager dataset "Ram Leela website"). If it ever
 says `PIXEL_ID`, no Pixel loads and taps go straight to the store.

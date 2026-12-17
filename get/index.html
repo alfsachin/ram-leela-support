@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Ram Leela</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta name="description" content="The Ramayana as a game for the whole family. Free download for iPhone, iPad and Android.">
 <meta property="og:title" content="Ram Leela: The Ramayana Game">
-<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for iPhone and iPad.">
+<meta property="og:description" content="The Ramayana as a game for the whole family. Free download for iPhone, iPad and Android.">
 <meta property="og:image" content="https://alfsachin.github.io/ram-leela-support/get/shot.jpg">
 <meta property="og:url" content="https://alfsachin.github.io/ram-leela-support/get/">
 <meta property="og:type" content="website">
@@ -75,10 +75,12 @@
       document.querySelector('.store img').style.height = '64px';
     }, 1200);
   } else if (/Android/i.test(ua)) {
-    var msg = document.getElementById('msg');  // (Android: said once, not twice)
-    msg.textContent = 'Ram Leela is on iPhone and iPad for now.';
-    msg.hidden = false;
-    document.getElementById('free').hidden = true;
+    // Google Play, ct in its referrer (as /play/ builds it).
+    ios.href = 'https://play.google.com/store/apps/details?id=com.sachinagrawal.ramlila&referrer=' +
+      encodeURIComponent('utm_source=meta&utm_campaign=' + (ct || 'get'));
+    ios.innerHTML = '<b>Get it free on Google Play</b>';
+    document.getElementById('free').textContent = 'Free download for Android';
+    location.replace(ios.href);
   }
 </script>
 </body>
