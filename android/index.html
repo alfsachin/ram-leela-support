@@ -122,6 +122,7 @@
 
   var ua = navigator.userAgent;
   var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/.test(ua);
+  var jumped = false;
   var sent = false;  // one GooglePlayClick/Lead per page view, however many taps
 
   function go(e) {
@@ -131,14 +132,38 @@
       sent = true;
       try { fbq('trackCustom', 'GooglePlayClick', { campaign: campaign }); fbq('track', 'Lead'); wait = 300; } catch (err) {}
     }
+    jumped = true;  // a tap replaces the automatic jump below
     // The Pixel gives no "sent" callback: give it ~300 ms, or go at once with no Pixel or on a repeat tap.
     setTimeout(function () { location.href = STORE; }, wait);
+    tip();
+  }
+  function tip() {
     if (inApp) setTimeout(function () {
       if (document.visibilityState !== 'visible') return;
       document.getElementById('help').hidden = false;
     }, 1800);
   }
   for (var j = 0; j < links.length; j++) links[j].addEventListener('click', go);
+
+  // The landing page views ad only: Android phones go on to Google Play by themselves, once the Pixel's PageView
+  // has gone out (its request to facebook.com/tr), at once if the Pixel is blocked, after 2.5 s at the latest.
+  // No Lead or GooglePlayClick: nobody tapped. The Leads ad keeps its tap.
+  function jump() {
+    if (jumped) return;
+    jumped = true;
+    location.replace(STORE);
+    tip();
+  }
+  if (campaign === 'rl_in_lpv' && /Android/i.test(ua)) {
+    setTimeout(jump, 2500);
+    var fb = document.querySelector('script[src*="fbevents.js"]');
+    if (fb) fb.addEventListener('error', jump);
+    try {
+      new PerformanceObserver(function (list) {
+        if (list.getEntries().some(function (e) { return /facebook\.com\/tr/.test(e.name); })) jump();
+      }).observe({ type: 'resource', buffered: true });
+    } catch (err) {}
+  }
 
 </script>
 </body>

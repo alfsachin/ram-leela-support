@@ -9,6 +9,9 @@ Public support and privacy information for Ram Leela on iPhone, iPad and Android
 **Android:** both pages send Android phones to Google Play instead (`/play/` sends `PlayStoreClick` and `Lead`). `?ct=` becomes
 `utm_campaign` in Play's referrer: Play Console, store listing performance, filtered by Ads and referrals.
 
+`android/`: Google Play only. With `?utm_campaign=rl_in_lpv` Android phones jump to Google Play by themselves once the
+PageView is sent; `rl_in_leads` and `rl_in_installs` wait for a tap.
+
 **Pixel ID:** `var PIXEL_ID` in `play/index.html`: 1083912041406553 (Events Manager dataset "Ram Leela website"). If it ever
 says `PIXEL_ID`, no Pixel loads and taps go straight to the store.
 
